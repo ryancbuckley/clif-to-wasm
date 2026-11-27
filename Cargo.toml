@@ -16,10 +16,10 @@ categories = ["compilers", "wasm"]
 all-features = true
 
 [dependencies]
-cranelift-codegen = { version = "0.137.1", default-features = false }
+cranelift-codegen = { version = "0.138.0", default-features = false }
 hashbrown = { version = "0.17", default-features = false, features = ["default-hasher"] }
 wasm-encoder = { version = "0.263", default-features = false }
-cranelift-module = { version = "0.137.1", default-features = false, optional = true }
+cranelift-module = { version = "0.138.0", default-features = false, optional = true }
 
 [features]
 # `cranelift_module::Module` implementation emitting relocatable wasm objects.
@@ -28,15 +28,15 @@ cranelift-module = { version = "0.137.1", default-features = false, optional = t
 module = ["dep:cranelift-module", "cranelift-codegen/pulley", "cranelift-codegen/std"]
 
 [dev-dependencies]
-cranelift-frontend = "0.137.1"
-cranelift-interpreter = "0.137.1"
-cranelift-module = "0.137.1"
-cranelift-reader = "0.137.1"
+cranelift-frontend = "0.138.0"
+cranelift-interpreter = "0.138.0"
+cranelift-module = "0.138.0"
+cranelift-reader = "0.138.0"
 proptest = "1.12.0"
 target-lexicon = "0.13.6"
 wasmparser = "0.263"
 wasmprinter = "0.263"
-wasmtime = { version = "50.0.1", default-features = false, features = ["cranelift", "runtime", "std", "threads", "gc", "gc-drc"] }
+wasmtime = { version = "51.0.0", default-features = false, features = ["cranelift", "runtime", "std", "threads", "gc", "gc-drc"] }
 wat = "1.263.0"
 
 [[bench]]
