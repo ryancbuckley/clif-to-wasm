@@ -2,7 +2,7 @@
 name = "clif-to-wasm"
 version = "0.3.0"
 edition = "2024"
-# Cranelift 0.137 requires 1.97.
+# Cranelift 0.138 requires 1.97.
 rust-version = "1.97"
 description = "A WebAssembly backend for Cranelift IR"
 readme = "README.md"
@@ -23,9 +23,8 @@ cranelift-module = { version = "0.138.0", default-features = false, optional = t
 
 [features]
 # `cranelift_module::Module` implementation emitting relocatable wasm objects.
-# Cranelift's pulley backend, which this needs for a `TargetIsa`, does not
-# build without `std` in 0.137 (fixed upstream; drop `std` when upgrading).
-module = ["dep:cranelift-module", "cranelift-codegen/pulley", "cranelift-codegen/std"]
+# Pulls in Cranelift's pulley backend, which this needs for a `TargetIsa`.
+module = ["dep:cranelift-module", "cranelift-codegen/pulley"]
 
 [dev-dependencies]
 cranelift-frontend = "0.138.0"
